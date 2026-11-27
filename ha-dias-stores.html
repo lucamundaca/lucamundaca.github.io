@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H&aacute; Dias | Luca Mundaca</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="H&aacute; Dias by Luca Mundaca. Listen on Spotify, Apple Music, Deezer, YouTube Music or Pandora. Ou&ccedil;a onde preferir.">
+<link rel="icon" type="image/jpeg" href="ha-dias-cover.jpg">
+<style>
+  :root { --text:#1a1a1a; --text-light:#5f5a57; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { color:var(--text); font-family:'Georgia','Garamond',serif; line-height:1.5; background-color:#faf8f7; text-align:center; }
+  .wordmark { display:block; margin:0 auto; padding:26px 16px 0; font-size:.95rem; letter-spacing:.28em; text-transform:uppercase; color:var(--text); text-decoration:none; }
+  main { max-width:560px; margin:0 auto; padding:26px 22px 120px; }
+  .art { display:block; width:min(100%, 430px, 46vh); min-width:220px; aspect-ratio:1/1; height:auto; margin:0 auto 30px; box-shadow:0 22px 55px rgba(0,0,0,.28), 0 3px 10px rgba(0,0,0,.12); }
+  h1 { font-weight:normal; font-size:2.7rem; letter-spacing:.05em; margin:0 0 8px; line-height:1.1; }
+  .sub { margin:0 0 6px; font-style:italic; font-size:1.08rem; color:var(--text); }
+  .sub-pt { margin:0 0 30px; font-style:italic; font-size:.98rem; color:var(--text-light); }
+  .btn { display:inline-block; min-width:min(330px,100%); border:1.5px solid var(--text); border-radius:999px; padding:15px 34px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.16em; font-size:.95rem; background:rgba(255,255,255,.55); transition:background .2s, color .2s; }
+  .btn small { display:block; margin-top:3px; text-transform:none; letter-spacing:.04em; font-size:.82rem; opacity:.75; }
+  .btn:hover, .btn:focus { background:var(--text); color:#fff; }
+
+  .also { margin:26px 0 10px; font-style:italic; font-size:.92rem; color:var(--text-light); }
+  .stores { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .btn-s { display:inline-block; border:1px solid var(--text); border-radius:999px; padding:9px 18px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; background:rgba(255,255,255,.5); transition:background .2s, color .2s; }
+  .btn-s:hover, .btn-s:focus { background:var(--text); color:#fff; }
+  .rule { width:60px; height:1px; background:var(--text); opacity:.35; margin:38px auto 18px; border:0; }
+  .more { margin:6px 0; font-size:.95rem; }
+  .more a { color:var(--text); text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
+
+  body::before { content:""; position:fixed; inset:-40px; background:url('ha-dias-cover.jpg') center center / cover no-repeat; filter:blur(26px) saturate(1.05); z-index:-2; }
+  body::after { content:""; position:fixed; inset:0; background:linear-gradient(180deg, rgba(250,248,247,.55), rgba(250,248,247,.30) 45%, rgba(250,248,247,.62)); z-index:-1; }
+
+  @media (max-width:600px) {
+    .wordmark { padding-top:16px; font-size:.85rem; }
+    main { padding:14px 18px 110px; }
+    .art { width:min(70vw, 300px, 31vh); min-width:170px; margin-bottom:16px; }
+    h1 { font-size:2.1rem; margin-bottom:4px; }
+    .sub { font-size:.98rem; } .sub-pt { font-size:.9rem; margin-bottom:16px; }
+    .btn { padding:12px 26px; }
+    .rule { margin:22px auto 12px; }
+    .also { margin-top:18px; }
+    .btn-s { padding:8px 14px; font-size:.7rem; }
+  }
+</style>
+</head>
+<body>
+<a class="wordmark" href="/">Luca Mundaca</a>
+<main>
+  <img class="art" src="ha-dias-cover.jpg" alt="H&aacute; Dias, cover art" width="636" height="636">
+  <h1>H&aacute; Dias</h1>
+  <p class="sub">Bad things don't last. Better ones were coming.</p>
+  <p class="sub-pt">Coisas ruins n&atilde;o duram. Coisas melhores estavam por vir.</p>
+  <a class="btn" data-song="Ha Dias" target="_blank" rel="noopener"
+     href="go/spotify.html">Listen on Spotify<small>Ou&ccedil;a no Spotify</small></a>
+  <p class="also">Also on / Tamb&eacute;m em</p>
+  <div class="stores">
+    <a class="btn-s" data-store="Apple Music" target="_blank" rel="noopener" href="go/apple.html">Apple Music</a>
+    <a class="btn-s" data-store="Deezer" target="_blank" rel="noopener" href="go/deezer.html">Deezer</a>
+    <a class="btn-s" data-store="YouTube Music" target="_blank" rel="noopener" href="go/youtube.html">YouTube Music</a>
+    <a class="btn-s" data-store="Pandora" target="_blank" rel="noopener" href="go/pandora.html">Pandora</a>
+  </div>
+  <hr class="rule">
+  <p class="more"><a href="https://open.spotify.com/artist/7u3L4UZO9IXBElwdUyvAxl" target="_blank" rel="noopener" data-song="Artist page">More songs / Mais m&uacute;sicas</a></p>
+  <p class="more"><a href="/">lucamundaca.com</a></p>
+</main>
+<script src="pixel.js"></script>
+<script>
+  // Count each click on a Spotify button (only if the visitor accepted the pixel).
+  document.querySelectorAll('a[data-song]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.lmTrack) { window.lmTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
+    });
+  });
+  // Same for the other stores (a separate event, so Spotify numbers stay comparable with before).
+  document.querySelectorAll('a[data-store]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.lmTrack) { window.lmTrack('StoreClick', { song: 'Ha Dias', store: a.getAttribute('data-store') }); }
+    });
+  });
+</script>
+</body>
+</html>
