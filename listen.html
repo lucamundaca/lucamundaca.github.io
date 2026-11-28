@@ -46,12 +46,12 @@
   <p class="more"><a href="/">lucamundaca.com</a></p>
 </main>
 
-<script src="pixel.js"></script>
+<script src="pixel-click.js" data-notice></script>
 <script>
-  // Count each click on a Spotify button (only if the visitor accepted the pixel).
+  // Count each tap on a Spotify button (the pixel wakes up only at the tap).
   document.querySelectorAll('a[data-song]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.lmTrack) { window.lmTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
+      if (window.lmTapTrack) { window.lmTapTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
     });
   });
 </script>
