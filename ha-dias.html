@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>H&aacute; Dias | Luca Mundaca</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="H&aacute; Dias by Luca Mundaca. Listen on Spotify. Ou&ccedil;a no Spotify.">
+<meta name="description" content="H&aacute; Dias by Luca Mundaca. Listen on Spotify, Apple Music, Deezer or YouTube Music. Ou&ccedil;a onde preferir.">
 <link rel="icon" type="image/jpeg" href="ha-dias-cover.jpg">
 <style>
   :root { --text:#1a1a1a; --text-light:#5f5a57; }
@@ -21,7 +21,13 @@
   .btn { display:inline-block; min-width:min(330px,100%); border:1.5px solid var(--text); border-radius:999px; padding:15px 34px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.16em; font-size:.95rem; background:rgba(255,255,255,.55); transition:background .2s, color .2s; }
   .btn small { display:block; margin-top:3px; text-transform:none; letter-spacing:.04em; font-size:.82rem; opacity:.75; }
   .btn:hover, .btn:focus { background:var(--text); color:#fff; }
+
+  .also { margin:26px 0 10px; font-style:italic; font-size:.92rem; color:var(--text-light); }
+  .stores { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .btn-s { display:inline-block; border:1px solid var(--text); border-radius:999px; padding:9px 18px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; background:rgba(255,255,255,.5); transition:background .2s, color .2s; }
+  .btn-s:hover, .btn-s:focus { background:var(--text); color:#fff; }
   .rule { width:60px; height:1px; background:var(--text); opacity:.35; margin:38px auto 18px; border:0; }
+  .fine { margin:22px auto 0; max-width:420px; font-size:.72rem; line-height:1.45; color:var(--text-light); opacity:.85; }
   .more { margin:6px 0; font-size:.95rem; }
   .more a { color:var(--text); text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
 
@@ -36,6 +42,8 @@
     .sub { font-size:.98rem; } .sub-pt { font-size:.9rem; margin-bottom:16px; }
     .btn { padding:12px 26px; }
     .rule { margin:22px auto 12px; }
+    .also { margin-top:18px; }
+    .btn-s { padding:8px 14px; font-size:.7rem; }
   }
 </style>
 </head>
@@ -47,17 +55,30 @@
   <p class="sub">Bad things don't last. Better ones were coming.</p>
   <p class="sub-pt">Coisas ruins n&atilde;o duram. Coisas melhores estavam por vir.</p>
   <a class="btn" data-song="Ha Dias" target="_blank" rel="noopener"
-     href="https://open.spotify.com/track/0w7F4Q5zDFGGScrrGPYQzq">Listen on Spotify<small>Ou&ccedil;a no Spotify</small></a>
+     href="go/spotify.html">Listen on Spotify<small>Ou&ccedil;a no Spotify</small></a>
+  <p class="also">Also on / Tamb&eacute;m em</p>
+  <div class="stores">
+    <a class="btn-s" data-store="Apple Music" target="_blank" rel="noopener" href="go/apple.html">Apple Music</a>
+    <a class="btn-s" data-store="Deezer" target="_blank" rel="noopener" href="go/deezer.html">Deezer</a>
+    <a class="btn-s" data-store="YouTube Music" target="_blank" rel="noopener" href="go/youtube.html">YouTube Music</a>
+  </div>
   <hr class="rule">
   <p class="more"><a href="https://open.spotify.com/artist/7u3L4UZO9IXBElwdUyvAxl" target="_blank" rel="noopener" data-song="Artist page">More songs / Mais m&uacute;sicas</a></p>
   <p class="more"><a href="/">lucamundaca.com</a></p>
+  <p class="fine">When you tap a store, Meta counts that one tap so I know my ads work. Nothing is sent when you only look.<br>Ao tocar numa loja, a Meta conta esse toque para eu saber se meus an&uacute;ncios funcionam. Nada &eacute; enviado se voc&ecirc; s&oacute; olhar.</p>
 </main>
-<script src="pixel.js"></script>
+<script src="pixel-click.js"></script>
 <script>
-  // Count each click on a Spotify button (only if the visitor accepted the pixel).
+  // Count each tap on the Spotify button (the pixel wakes up only at the tap; nothing is sent when the page opens).
   document.querySelectorAll('a[data-song]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.lmTrack) { window.lmTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
+      if (window.lmTapTrack) { window.lmTapTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
+    });
+  });
+  // Same for the other stores (a separate event, so Spotify numbers stay comparable with before).
+  document.querySelectorAll('a[data-store]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.lmTapTrack) { window.lmTapTrack('StoreClick', { song: 'Ha Dias', store: a.getAttribute('data-store') }); }
     });
   });
 </script>
