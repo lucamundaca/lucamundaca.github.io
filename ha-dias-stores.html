@@ -27,6 +27,7 @@
   .btn-s { display:inline-block; border:1px solid var(--text); border-radius:999px; padding:9px 18px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; background:rgba(255,255,255,.5); transition:background .2s, color .2s; }
   .btn-s:hover, .btn-s:focus { background:var(--text); color:#fff; }
   .rule { width:60px; height:1px; background:var(--text); opacity:.35; margin:38px auto 18px; border:0; }
+  .fine { margin:22px auto 0; max-width:420px; font-size:.72rem; line-height:1.45; color:var(--text-light); opacity:.85; }
   .more { margin:6px 0; font-size:.95rem; }
   .more a { color:var(--text); text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
 
@@ -65,19 +66,20 @@
   <hr class="rule">
   <p class="more"><a href="https://open.spotify.com/artist/7u3L4UZO9IXBElwdUyvAxl" target="_blank" rel="noopener" data-song="Artist page">More songs / Mais m&uacute;sicas</a></p>
   <p class="more"><a href="/">lucamundaca.com</a></p>
+  <p class="fine">When you tap a store, Meta counts that one tap so I know my ads work. Nothing is sent when you only look.<br>Ao tocar numa loja, a Meta conta esse toque para eu saber se meus an&uacute;ncios funcionam. Nada &eacute; enviado se voc&ecirc; s&oacute; olhar.</p>
 </main>
-<script src="pixel.js"></script>
+<script src="pixel-click.js"></script>
 <script>
-  // Count each click on a Spotify button (only if the visitor accepted the pixel).
+  // Count each tap on the Spotify button (the pixel wakes up only at the tap; nothing is sent when the page opens).
   document.querySelectorAll('a[data-song]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.lmTrack) { window.lmTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
+      if (window.lmTapTrack) { window.lmTapTrack('SpotifyClick', { song: a.getAttribute('data-song') }); }
     });
   });
   // Same for the other stores (a separate event, so Spotify numbers stay comparable with before).
   document.querySelectorAll('a[data-store]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.lmTrack) { window.lmTrack('StoreClick', { song: 'Ha Dias', store: a.getAttribute('data-store') }); }
+      if (window.lmTapTrack) { window.lmTapTrack('StoreClick', { song: 'Ha Dias', store: a.getAttribute('data-store') }); }
     });
   });
 </script>
