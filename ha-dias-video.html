@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>H&aacute; Dias | Luca Mundaca</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="H&aacute; Dias by Luca Mundaca. Listen on Spotify, Apple Music, Deezer or YouTube Music. Ou&ccedil;a onde preferir.">
+<link rel="icon" type="image/jpeg" href="ha-dias-cover.jpg">
+<style>
+  :root { --text:#1a1a1a; --text-light:#5f5a57; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { color:var(--text); font-family:'Georgia','Garamond',serif; line-height:1.5; background-color:#faf8f7; text-align:center; }
+  .wordmark { display:block; margin:0 auto; padding:14px 16px 0; font-size:.85rem; letter-spacing:.28em; text-transform:uppercase; color:var(--text); text-decoration:none; }
+  main { max-width:560px; margin:0 auto; padding:12px 18px 130px; }
+
+  /* The video: as tall as the screen allows, so the Spotify bar below it is always in view */
+  .stage { position:relative; margin:0 auto 20px; height:calc(100vh - 150px); height:calc(100svh - 150px); min-height:300px; max-height:700px; aspect-ratio:9/16; max-width:100%; background:#111; box-shadow:0 22px 55px rgba(0,0,0,.28), 0 3px 10px rgba(0,0,0,.12); overflow:hidden; border-radius:4px; }
+  .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .sound { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:8px; border:0; border-radius:999px; padding:10px 18px; background:rgba(0,0,0,.62); color:#fff; font-family:inherit; font-size:.82rem; letter-spacing:.04em; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
+  .sound svg { width:18px; height:18px; fill:#fff; flex:none; }
+  .sound.on { opacity:.0; pointer-events:none; }
+  .sound.on.show { opacity:.8; pointer-events:auto; }
+  .play { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.28); border:0; cursor:pointer; }
+  .play span { width:76px; height:76px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; }
+  .play svg { width:34px; height:34px; fill:var(--text); margin-left:5px; }
+
+  h1 { font-weight:normal; font-size:2.1rem; letter-spacing:.05em; margin:0 0 4px; line-height:1.1; }
+  .sub { margin:0 0 6px; font-style:italic; font-size:.98rem; }
+  .sub-pt { margin:0 0 14px; font-style:italic; font-size:.9rem; color:var(--text-light); }
+  .btn { display:inline-block; min-width:min(330px,100%); border:1.5px solid var(--text); border-radius:999px; padding:12px 26px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.16em; font-size:.95rem; background:rgba(255,255,255,.75); }
+  .btn small { display:block; margin-top:3px; text-transform:none; letter-spacing:.04em; font-size:.82rem; opacity:.75; }
+  .btn:hover, .btn:focus { background:var(--text); color:#fff; }
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:5; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(250,248,247,.95); border-top:1px solid rgba(0,0,0,.12); }
+  .bar .btn { display:block; width:100%; max-width:420px; margin:0 auto; }
+  .also { margin:18px 0 10px; font-style:italic; font-size:.92rem; color:var(--text-light); }
+  .stores { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .btn-s { display:inline-block; border:1px solid var(--text); border-radius:999px; padding:8px 14px; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font-size:.7rem; background:rgba(255,255,255,.7); }
+  .btn-s:hover, .btn-s:focus { background:var(--text); color:#fff; }
+  .rule { width:60px; height:1px; background:var(--text); opacity:.35; margin:22px auto 12px; border:0; }
+  .fine { margin:22px auto 0; max-width:420px; font-size:.72rem; line-height:1.45; color:var(--text-light); opacity:.85; }
+  .more { margin:6px 0; font-size:.95rem; }
+  .more a { color:var(--text); text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<a class="wordmark" href="/">Luca Mundaca</a>
+<main>
+  <div class="stage">
+    <video id="v" src="ha-dias-lyrics.mp4" poster="ha-dias-lyrics-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="H&aacute; Dias, lyric video"></video>
+    <button class="sound" id="snd" type="button" aria-label="Turn the sound on / Ligar o som">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <span id="sndTxt">Tap for sound / Toque para ouvir</span>
+    </button>
+    <button class="play" id="play" type="button" aria-label="Play / Tocar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+  </div>
+  <h1>H&aacute; Dias</h1>
+  <p class="sub">Bad things don't last. Better ones were coming.</p>
+  <p class="sub-pt">Coisas ruins n&atilde;o duram. Coisas melhores estavam por vir.</p>
+  <p class="also">Also on / Tamb&eacute;m em</p>
+  <div class="stores">
+    <a class="btn-s" data-store="Apple Music" target="_blank" rel="noopener" href="go/apple.html">Apple Music</a>
+    <a class="btn-s" data-store="Deezer" target="_blank" rel="noopener" href="go/deezer.html">Deezer</a>
+    <a class="btn-s" data-store="YouTube Music" target="_blank" rel="noopener" href="go/youtube.html">YouTube Music</a>
+  </div>
+  <hr class="rule">
+  <p class="more"><a href="https://open.spotify.com/artist/7u3L4UZO9IXBElwdUyvAxl" target="_blank" rel="noopener" data-song="Artist page">More songs / Mais m&uacute;sicas</a></p>
+  <p class="more"><a href="/">lucamundaca.com</a></p>
+  <p class="fine">When you tap a button, Meta counts that one tap so I know my ads work. Nothing is sent when you only look.<br>Ao tocar num bot&atilde;o, a Meta conta esse toque para eu saber se meus an&uacute;ncios funcionam. Nada &eacute; enviado se voc&ecirc; s&oacute; olhar.</p>
+</main>
+<div class="bar">
+  <a class="btn" data-song="Ha Dias" data-where="bar" target="_blank" rel="noopener" href="go/spotify.html">Listen on Spotify<small>Ou&ccedil;a no Spotify</small></a>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "476944009b6d42358051fd0e096b89ff"}'></script>
+<script src="pixel-click.js"></script>
+<script>
+(function () {
+  var v = document.getElementById('v'), snd = document.getElementById('snd'), txt = document.getElementById('sndTxt'), play = document.getElementById('play');
+  function track(name, extra) {
+    if (window.lmTapTrack) { var p = { song: 'Ha Dias', page: 'video' }; for (var k in (extra || {})) { p[k] = extra[k]; } window.lmTapTrack(name, p); }
+  }
+  // The video starts muted (phones do not allow sound before a tap); one tap turns the sound on from the beginning.
+  v.muted = true;
+  var started = v.play();
+  if (started && started.catch) { started.catch(function () { play.style.display = 'flex'; }); }
+  function soundOn() {
+    v.muted = false; v.currentTime = 0;
+    var r = v.play(); if (r && r.catch) { r.catch(function () {}); }
+    snd.classList.add('on'); play.style.display = 'none';
+    track('SoundOn');
+  }
+  snd.addEventListener('click', function (e) { e.stopPropagation(); soundOn(); });
+  v.addEventListener('click', function () { if (v.muted) { soundOn(); } });
+  play.addEventListener('click', function () { soundOn(); track('PlayTap'); });
+  // Same tap counts as before, so the numbers stay comparable with the old page (a separate 'page: video' tag tells them apart).
+  document.querySelectorAll('a[data-song]').forEach(function (a) {
+    a.addEventListener('click', function () { track('SpotifyClick', { song: a.getAttribute('data-song') }); });
+  });
+  document.querySelectorAll('a[data-store]').forEach(function (a) {
+    a.addEventListener('click', function () { track('StoreClick', { store: a.getAttribute('data-store') }); });
+  });
+})();
+</script>
+</body>
+</html>
