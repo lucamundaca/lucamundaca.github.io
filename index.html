@@ -229,31 +229,38 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            animation: heroFade 15s infinite;
+            animation: heroFade 22.5s infinite;
         }
 
+        /* Three pictures, each on screen about 7.5 seconds (6 s still, 1.5 s cross-fade). Order: swirl portrait, look-up portrait, club. */
         .hero-portrait img.slide-1 {
-            object-position: center 30%;
+            object-position: center 25%;
         }
 
         .hero-portrait img.slide-2 {
+            object-position: center 30%;
+            animation-delay: -15s;
+        }
+
+        .hero-portrait img.slide-3 {
             object-position: center 45%;
             animation-delay: -7.5s;
         }
 
         @keyframes heroFade {
-            0%   { opacity: 1; }
-            40%  { opacity: 1; }
-            50%  { opacity: 0; }
-            90%  { opacity: 0; }
-            100% { opacity: 1; }
+            0%     { opacity: 1; }
+            26.67% { opacity: 1; }
+            33.33% { opacity: 0; }
+            93.33% { opacity: 0; }
+            100%   { opacity: 1; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             .hero-portrait img {
                 animation: none;
             }
-            .hero-portrait img.slide-2 {
+            .hero-portrait img.slide-2,
+            .hero-portrait img.slide-3 {
                 opacity: 0;
             }
         }
@@ -1239,8 +1246,9 @@
       <div class="container">
         <div class="hero-content">
             <div class="hero-portrait">
-                <img src="luca-portrait.jpg" alt="Luca Mundaca" class="slide-1">
-                <img src="luca-portrait-2.jpg" alt="Luca Mundaca performing live" class="slide-2">
+                <img src="luca-portrait-swirl.jpg" alt="Luca Mundaca, black and white portrait" class="slide-1">
+                <img src="luca-portrait.jpg" alt="Luca Mundaca" class="slide-2">
+                <img src="luca-portrait-2.jpg" alt="Luca Mundaca performing live" class="slide-3">
             </div>
 
             <div class="hero-text">
