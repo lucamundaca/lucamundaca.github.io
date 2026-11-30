@@ -45,7 +45,6 @@
       "image": "https://lucamundaca.com/luca-portrait.jpg",
       "description": "Brazilian singer, songwriter and guitarist working in Bossa Nova, MPB, Brazilian jazz and contemporary lounge, singing in Portuguese.",
       "genre": ["Bossa Nova", "MPB", "Brazilian Jazz", "Lounge", "World Music"],
-      "email": "luca@lucamundaca.com",
       "sameAs": [
         "https://open.spotify.com/artist/7u3L4UZO9IXBElwdUyvAxl",
         "https://music.apple.com/us/artist/luca-mundaca/81994283",
@@ -1273,7 +1272,7 @@
                 <a href="https://facebook.com/lucamundaca" target="_blank" title="Facebook">
                     <img src="Facebook-Logo-2--Streamline-Plump-Remix.png" alt="Facebook">
                 </a>
-                <a href="mailto:luca@lucamundaca.com" title="Email">
+                <a href="#contact" class="js-mail" title="Email">
                     <img src="Mention-Account-Username-Email-Address--Streamline-Plump-Remix.png" alt="Email">
                 </a>
             </div>
@@ -1530,7 +1529,7 @@
             <h2 class="section-title">Contact</h2>
             <div class="text-card">
                 <p>For booking, licensing, and press inquiries:</p>
-                <p><a href="mailto:luca@lucamundaca.com" class="contact-email">luca@lucamundaca.com</a></p>
+                <p><a href="#contact" class="contact-email js-mail js-mail-text"><noscript>luca [at] lucamundaca [dot] com</noscript></a></p>
             </div>
         </div>
     </section>
@@ -1791,7 +1790,7 @@
                 if (res.ok) { succeed(); }
                 else {
                     reset();
-                    say('Something went wrong. Please try again, or email luca@lucamundaca.com.', 'err');
+                    say('Something went wrong. Please try again, or email ' + (window.lmMail ? window.lmMail() : 'me') + '.', 'err');
                 }
             }).catch(function () {
                 fallbackSubmit();
@@ -1801,5 +1800,17 @@
     </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "476944009b6d42358051fd0e096b89ff"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+/* The contact email is put together here, not written out in the page, so simple address-harvesting bots do not pick it up. People still see it and can tap it (Luca 2026-11-30). */
+(function () {
+  var u = ['lu', 'ca'].join(''), d = ['lucamundaca', 'com'].join('.');
+  window.lmMail = function () { return u + '@' + d; };
+  document.querySelectorAll('a.js-mail').forEach(function (a) {
+    a.href = 'mailto:' + window.lmMail();
+    if (a.classList.contains('js-mail-text')) { a.textContent = window.lmMail(); }
+  });
+})();
+</script>
 </body>
 </html>

@@ -308,7 +308,7 @@
             <h2>Booking &amp; Licensing</h2>
             <div class="card contact-card">
                 <p>For bookings, sync licensing, press or collaboration enquiries:</p>
-                <p style="margin-top:0.6rem;font-size:1.1rem"><a href="mailto:luca@lucamundaca.com">luca@lucamundaca.com</a></p>
+                <p style="margin-top:0.6rem;font-size:1.1rem"><a href="#contact" class="js-mail js-mail-text"><noscript>luca [at] lucamundaca [dot] com</noscript></a></p>
                 <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-light)">Based in the United States &middot; Available for national and international performances.</p>
             </div>
         </section>
@@ -323,5 +323,17 @@
     </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "476944009b6d42358051fd0e096b89ff"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+/* The contact email is put together here, not written out in the page, so simple address-harvesting bots do not pick it up. People still see it and can tap it (Luca 2026-11-30). */
+(function () {
+  var u = ['lu', 'ca'].join(''), d = ['lucamundaca', 'com'].join('.');
+  window.lmMail = function () { return u + '@' + d; };
+  document.querySelectorAll('a.js-mail').forEach(function (a) {
+    a.href = 'mailto:' + window.lmMail();
+    if (a.classList.contains('js-mail-text')) { a.textContent = window.lmMail(); }
+  });
+})();
+</script>
 </body>
 </html>
