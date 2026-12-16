@@ -1,8 +1,10 @@
-/* Luca's entrance (2026-12-16): her Há Dias cover, a wave, then the site. Shows once per visit, on the home page only. */
+/* Luca's entrance (2026-12-16): her Há Dias cover, a wave, then the site. Home page only. Plays on arriving, typing the address or refreshing; not when coming back to Home from inside the site. */
 (function () {
   var q = new URLSearchParams(location.search), force = q.has('entrada'), seen = false;
   try { seen = sessionStorage.getItem('lm-entrance') === '1'; } catch (e) {}
-  if (!force && (seen || location.hash)) return;
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, type = nav.type || 'navigate', inside = false;
+  try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (!force && type !== 'reload' && (location.hash || (seen && (inside || type === 'back_forward')))) return;
   var base = document.currentScript.src.replace(/[^\/]*$/, ''), root = document.documentElement;
   root.classList.add('lm-entrance');
 
