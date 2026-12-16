@@ -27,7 +27,8 @@
   song.preload = 'auto'; song.setAttribute('playsinline', '');
 
   var quiet = false, over = false, done = false, clicked = null, t0 = 0, timer = null, ac = null, gain = null;
-  var probe = new Audio(); probe.volume = 0.5; var canVol = probe.volume === 0.5; /* iPhones ignore .volume */
+  var probe = new Audio(); probe.volume = 0.5; var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var canVol = !ios && probe.volume === 0.5; /* iPhones ignore .volume, even when they say they took it */
   function vol(v) { if (gain) gain.gain.value = v; else if (canVol) song.volume = v; }
   function start() {
     if (quiet || over) return;
@@ -134,9 +135,7 @@
       var u = t - clicked, amp = H * 0.055;
       if (u < 3.9) { sunrise(t); ripple(t, seg(u, 0.2, 1.8)); var up = seg(u, 1.8, 3.9); if (up > 0) foam(H + amp * 2 - (H + amp * 4) * up, t, amp, 1); }
       else {
-        open_();
-        var p = seg(u, 4.1, 7); foam(-amp * 2 + (H + amp * 4) * p, t, amp, 1 - 0.55 * p);
-        gray = seg(u, 4.0, 6.2);
+        var p = seg(u, 4.1, 7); /* her photos wait in color until the wave is completely gone (finish opens them) */ foam(-amp * 2 + (H + amp * 4) * p, t, amp, 1 - 0.55 * p);
         if (u > 7.1) { finish(); return; }
       }
     }
@@ -149,7 +148,7 @@
     var s = performance.now();
     timer = setInterval(function () {
       var e = (performance.now() - s) / 1000;
-      if (e > 12) { vol(Math.max(0, 0.9 * (1 - (e - 12) / 4))); if (e > 16) musicOver(); }
+      if (e > 8) { var k = Math.cos(cl((e - 8) / 8) * Math.PI / 2); vol(0.9 * k * k); if (e > 16.2) musicOver(); }
     }, 100);
   };
   window.__lm = { song: song, enter: enter, mute: mute, snd: snd, state: function () { return { done: done, quiet: quiet, over: over }; } };
